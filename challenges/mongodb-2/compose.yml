@@ -1,0 +1,14 @@
+services:
+  mongodb:
+    image: mongo:latest
+    ports:
+      - "6767:27017"
+    env_file:
+      - .env
+
+
+# docker exec -it mongodb-2-mongodb-1 mongosh --username lucas
+# use lucas
+# db.lucas.insertOne( { coronavirus: 1000 } )
+# db.lucas.insertOne( { mononucleose: "marilou" })
+# db.lucas.find()
