@@ -1,0 +1,22 @@
+services:
+  mongodb:
+    image: mongo:latest
+    env_file:
+      - .env
+  flask-1:
+    image: tdarvoux/flask-2:2.0
+    env_file:
+      - .env
+    depends_on:
+      - mongodb
+
+  flask-2:
+    image: tdarvoux/flask-1:1.0
+
+  nginx:
+    build: ./nginx
+    depends_on:
+      - flask-1
+      - flask-2
+    ports:
+      - "8080:80"

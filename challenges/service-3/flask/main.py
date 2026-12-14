@@ -15,7 +15,7 @@ try:
     uri="mongodb://mongodb:27017"
     client = MongoClient(uri, username=os.getenv("MONGO_INITDB_ROOT_USERNAME"), password=os.getenv("MONGO_INITDB_ROOT_PASSWORD"))
 except Exception as e:
-    print("J'ai pas réussi à me connecter à la bdd mais c'est pas ma faute")
+    print("J'ai pas réussi à me connecter à la bdd")
     print(e)
     exit()
 
