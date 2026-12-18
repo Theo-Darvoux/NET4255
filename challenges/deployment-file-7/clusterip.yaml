@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: webnodb
+spec:
+  type: ClusterIP
+  selector:
+    app: webnodb
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 6767
+
+
+# kubectl apply -f clusterip.yaml  --namespace tdarvoux

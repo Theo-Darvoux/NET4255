@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: webnodb
+  labels:
+    app: webnodb
+spec:
+    replicas: 1
+
+    template:
+      metadata:
+        labels:
+          app: webnodb
+      spec:
+        containers:
+        - name: webnodb
+          image: tdarvoux/flask-1:1.0
+          ports:
+          - containerPort: 6767
+        resources:
+          requests:
+            memory: "100Mi"
+            cpu: "100m"
+          limits:
+            memory: "200Mi"
+            cpu: "200m"
+
+# kubectl apply -f webnodb.yaml --namespace tdarvoux

@@ -1,0 +1,6 @@
+
+export KUBECONFIG=~/.kube/config
+kubectl cluster-info --namespace tdarvoux
+kubectl create deployment webnodb --image=tdarvoux/flask-1:1.0
+kubectl get pods
+kubectl port-forward pods/webnodb-5b7c79ff47-tgjl4 8080:6767 --namespace=tdarvoux
