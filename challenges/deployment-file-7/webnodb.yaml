@@ -6,7 +6,9 @@ metadata:
     app: webnodb
 spec:
     replicas: 1
-
+    selector:
+      matchLabels:
+        app: webnodb
     template:
       metadata:
         labels:
@@ -17,12 +19,12 @@ spec:
           image: tdarvoux/flask-1:1.0
           ports:
           - containerPort: 6767
-        resources:
-          requests:
-            memory: "100Mi"
-            cpu: "100m"
-          limits:
-            memory: "200Mi"
-            cpu: "200m"
+          resources:
+            requests:
+              memory: "100Mi"
+              cpu: "100m"
+            limits:
+              memory: "200Mi"
+              cpu: "200m"
 
 # kubectl apply -f webnodb.yaml --namespace tdarvoux

@@ -1,0 +1,2 @@
+ClusterIP donne une IP à l'intérieur du cluster pour que les pods puissent communiquer entre eux
+NodePort fait ClusterIP + ouvre un port vers l'exterieur sur chaque noeud
